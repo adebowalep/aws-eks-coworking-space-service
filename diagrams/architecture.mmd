@@ -1,0 +1,15 @@
+flowchart TB
+  dev([Developer]) -->|git push| gh[GitHub repo]
+  gh -->|webhook trigger| cb[AWS CodeBuild<br/>buildspec.yaml]
+  cb -->|docker push coworking:MAJOR.MINOR.BUILD| ecr[(Amazon ECR)]
+  subgraph eks[Amazon EKS cluster]
+    direction TB
+    lb{{LoadBalancer Service :5153}} --> app[coworking Deployment<br/>Flask + APScheduler]
+    cm[ConfigMap coworking-config] -.-> app
+    sec[Secret coworking-db-secret] -.-> app
+    app -->|postgresql-service:5432 ClusterIP| pg[PostgreSQL Deployment]
+    pg --- pvc[(PVC 1Gi, EBS gp2)]
+  end
+  ecr -->|image pull| app
+  client([API client]) --> lb
+  app -->|stdout logs| cwa[CloudWatch Container Insights<br/>/aws/containerinsights/CLUSTER/application]

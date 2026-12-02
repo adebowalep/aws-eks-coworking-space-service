@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: coworking-config
+data:
+  DB_HOST: postgresql-service   # Kubernetes DNS name of the PostgreSQL Service
+  DB_PORT: "5432"               # in-cluster port (not the 5433 port-forward)
+  DB_USERNAME: myuser           # app reads DB_USERNAME (the starter's DB_USER was wrong)
+  DB_NAME: mydatabase

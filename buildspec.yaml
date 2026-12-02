@@ -1,0 +1,33 @@
+version: 0.2
+# Builds the analytics image and pushes it to ECR with an immutable semantic version tag.
+# Tag = <MAJOR.MINOR from ./VERSION>.<CODEBUILD_BUILD_NUMBER>, e.g. 1.0.7.
+# Required CodeBuild environment variables: AWS_DEFAULT_REGION, IMAGE_REPO_NAME (default: coworking).
+# The project must run in privileged mode (needed for the Docker daemon).
+
+env:
+  variables:
+    IMAGE_REPO_NAME: coworking
+
+phases:
+  install:
+    commands:
+      - docker --version
+      - aws --version
+  pre_build:
+    commands:
+      - AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+      - REGISTRY="${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_DEFAULT_REGION}.amazonaws.com"
+      - REPOSITORY_URI="${REGISTRY}/${IMAGE_REPO_NAME}"
+      - MAJOR_MINOR=$(tr -d '[:space:]' < VERSION)
+      - IMAGE_TAG="${MAJOR_MINOR}.${CODEBUILD_BUILD_NUMBER}"
+      - echo "$IMAGE_TAG" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'
+      - aws ecr get-login-password --region "$AWS_DEFAULT_REGION" | docker login --username AWS --password-stdin "$REGISTRY"
+  build:
+    commands:
+      - echo "Building ${REPOSITORY_URI}:${IMAGE_TAG} from commit ${CODEBUILD_RESOLVED_SOURCE_VERSION}"
+      - docker build -t "${REPOSITORY_URI}:${IMAGE_TAG}" --label "org.opencontainers.image.version=${IMAGE_TAG}" --label "org.opencontainers.image.revision=${CODEBUILD_RESOLVED_SOURCE_VERSION}" analytics/
+  post_build:
+    commands:
+      - docker push "${REPOSITORY_URI}:${IMAGE_TAG}"
+      - aws ecr describe-images --repository-name "$IMAGE_REPO_NAME" --image-ids imageTag="$IMAGE_TAG" --query 'imageDetails[0].[imageTags,imageDigest,imagePushedAt]' --output text
+      - echo "Pushed ${REPOSITORY_URI}:${IMAGE_TAG}"

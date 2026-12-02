@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgresql-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  # Dynamically provisioned EBS volume. "gp2" is the default StorageClass on
+  # eksctl clusters; verify with `kubectl get storageclass` and change if needed.
+  # Requires the EBS CSI driver add-on (aws-ebs-csi-driver) on EKS.
+  storageClassName: gp2
+  resources:
+    requests:
+      storage: 1Gi

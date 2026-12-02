@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgresql-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  # minikube default StorageClass (hostPath provisioner)
+  storageClassName: standard
+  resources:
+    requests:
+      storage: 1Gi
