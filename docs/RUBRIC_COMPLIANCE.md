@@ -2,8 +2,8 @@
 
 | ID | Requirement | Implementation | Verification | Evidence | Status | Outstanding |
 |---|---|---|---|---|---|---|
-| A1 | Image in ECR, semver tag, screenshot | `buildspec.yaml`, `VERSION` | console screenshot | `evidence/screenshots/02-ecr-images.png` | NOT TESTED | needs AWS creds + approval |
-| A2 | CodeBuild builds+pushes, auto-triggered by GitHub push, screenshot | `buildspec.yaml` (pytest `test_buildspec.py` PASS) | push commit, observe build initiator | `01-codebuild-success.png` | NOT TESTED | no CodeBuild project, no GitHub repo/webhook yet |
+| A1 | Image in ECR, semver tag, screenshot | `buildspec.yaml`, `VERSION` | ECR console shows tag `1.0.1` (2026-12-03) | `evidence/screenshots/02-ecr-images.png` | PASS | - |
+| A2 | CodeBuild builds+pushes, auto-triggered by GitHub push, screenshot | `buildspec.yaml` | build #1 Succeeded, initiator `GitHub-Hookshot`, commit `b71119f` | `evidence/screenshots/01-codebuild-success.png` | PASS | - |
 | B1 | Functional k8s YAML: Deployment, Service, ConfigMap, separate Secret | `deployment/*.yaml` | `pytest tests/test_kubernetes.py` (24-test suite: PASS, static) | - | NOT TESTED | static checks pass; not yet applied to a cluster |
 | B2 | `get svc`, `describe deployment`, `get pods` READY/Running | `deployment/coworking.yaml` | `scripts/collect-evidence.sh` | `03`,`04`,`06` | NOT TESTED | needs cluster |
 | B3 | `describe svc <db service>` | `deployment/postgresql-service.yaml` | same | `05-postgresql-service.png` | NOT TESTED | needs cluster |

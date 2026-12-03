@@ -9,13 +9,15 @@
 - [x] Docker image coworking:1.0.0 built (164 MB), runs as appuser, 4 endpoints HTTP 200, scheduler logs, 0 errors (against native PostgreSQL)
 - [ ] Minikube deployment (`scripts/deploy-local.sh`)
 - [x] Cloud Lab credentials refreshed; account has no EKS clusters, ECR repos or CodeBuild projects
-- [ ] Cost review + approval, then ECR / CodeBuild / EKS / deploy / CloudWatch
-- [ ] GitHub repo (fork of udacity starter under adebowalep) + CodeBuild webhook
-- [ ] Screenshots 01-07, final zip
-## AWS resources created by this work (us-east-1)
-- ECR repository `coworking` (immutable tags, empty)
-- IAM role `coworking-codebuild-role` (ECR push + CodeBuild logs only; CLI `create-project` rejects it as 'Invalid service role' -> create the CodeBuild project in the console instead)
-- GitHub fork: adebowalep/cd12355-microservices-aws-kubernetes-project-starter (project pushed to main)
-No EKS cluster, no CodeBuild project yet.
+- [x] ECR repo + CodeBuild project `coworking-build` (console), push webhook; build #1 succeeded, image `coworking:1.0.1`
+- [ ] Cost review + approval, then EKS / deploy / CloudWatch
+- [x] GitHub repo adebowalep/aws-eks-coworking-space-service
+- [x] Screenshots 01, 02
+- [ ] Screenshots 03-07, final zip
+## AWS resources (us-east-1)
+- ECR repository `coworking` (image 1.0.1)
+- CodeBuild project `coworking-build` + role `codebuild-coworking-build-service-role` (inline policy `coworking-ecr-push`)
+- GitHub OAuth connection held by CodeBuild
+No EKS cluster.
 ## Next commands
 `scripts/validate.sh`, then `DB_PASSWORD=... scripts/deploy-local.sh 1.0.0` once Docker is healthy.
