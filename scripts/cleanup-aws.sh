@@ -7,6 +7,8 @@ read -r -p "Type the cluster name to confirm: " ans; [[ "$ans" == "$CLUSTER_NAME
 require_context "$CLUSTER_NAME"
 kubectl delete -f "$ROOT/deployment/coworking.yaml" --ignore-not-found       # releases the ELB first
 kubectl delete -f "$ROOT/deployment/postgresql-deployment.yaml" -f "$ROOT/deployment/postgresql-pvc.yaml" --ignore-not-found
+ROLE=$(aws eks describe-nodegroup --cluster-name "$CLUSTER_NAME" --region "$REGION" --nodegroup-name "${NODEGROUP:-my-nodes}" --query nodegroup.nodeRole --output text | awk -F/ '{print $NF}')
+for p in service-role/AmazonEBSCSIDriverPolicy CloudWatchAgentServerPolicy; do aws iam detach-role-policy --role-name "$ROLE" --policy-arn "arn:aws:iam::aws:policy/$p" || true; done
 eksctl delete cluster --name "$CLUSTER_NAME" --region "$REGION" --wait
 aws codebuild delete-project --name "$CB_PROJECT" --region "$REGION" || true
 aws ecr delete-repository --repository-name "$ECR_REPO" --region "$REGION" --force || true

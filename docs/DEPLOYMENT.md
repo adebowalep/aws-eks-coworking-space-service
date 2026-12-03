@@ -25,3 +25,9 @@ New image => new tag (`scripts/build-local.sh 1.0.1`, edit tag) rather than dele
 4. Reinstall `psql`, Python deps (`scripts/setup-local.sh`).
 5. Port-forward if needed: `kubectl port-forward svc/postgresql-service 5433:5432 &`.
 6. Read `docs/PROJECT_STATUS.md` and continue at the first unchecked item.
+
+## What was actually run (2026-12-03, AWS CloudShell)
+- `eksctl create cluster --name coworking-cluster --region us-east-1 --version 1.36 --nodegroup-name my-nodes --node-type t3.medium --nodes 1 --nodes-min 1 --nodes-max 2 --managed --vpc-nat-mode Disable` (about 18 minutes; no NAT gateway).
+- Attached `AmazonEBSCSIDriverPolicy` and `CloudWatchAgentServerPolicy` to the node role, then added `aws-ebs-csi-driver` and `amazon-cloudwatch-observability`.
+- Seeded without local `psql`: `kubectl exec -i deploy/postgresql -- sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < db/<file>.sql`.
+- Before `eksctl delete cluster`, delete the app and PVC and **detach the two policies**, or the node-role stack cannot be deleted.

@@ -1,23 +1,22 @@
-# Project status (no secrets here)
+# Project status (no secrets here) - complete as of 2026-12-03
 
 ## Done
-- [x] Starter inspected; config mismatches fixed (see ARCHITECTURE.md)
-- [x] Seed scripts applied and verified (1000 users, 2500 tokens, 0 orphan FKs)
-- [x] App run natively: /health_check, /readiness_check, both reports = HTTP 200; daily_usage matches course reference output
-- [x] Dockerfile, .dockerignore, buildspec.yaml, manifests (AWS + local), scripts, tests (24 pass), README (13 sentences), docs
-## Pending
-- [x] Docker image coworking:1.0.0 built (164 MB), runs as appuser, 4 endpoints HTTP 200, scheduler logs, 0 errors (against native PostgreSQL)
-- [ ] Minikube deployment (`scripts/deploy-local.sh`)
-- [x] Cloud Lab credentials refreshed; account has no EKS clusters, ECR repos or CodeBuild projects
-- [x] ECR repo + CodeBuild project `coworking-build` (console), push webhook; build #1 succeeded, image `coworking:1.0.1`
-- [ ] Cost review + approval, then EKS / deploy / CloudWatch
-- [x] GitHub repo adebowalep/aws-eks-coworking-space-service
-- [x] Screenshots 01, 02
-- [ ] Screenshots 03-07, final zip
-## AWS resources (us-east-1)
-- ECR repository `coworking` (image 1.0.1)
-- CodeBuild project `coworking-build` + role `codebuild-coworking-build-service-role` (inline policy `coworking-ecr-push`)
+- [x] Starter fixes, local PostgreSQL + app + Docker image verified
+- [x] ECR + CodeBuild with GitHub push webhook; images 1.0.1 and 1.0.2
+- [x] EKS deployment, PostgreSQL, API behind load balancer, CloudWatch Container Insights
+- [x] Screenshots 01-07 in `evidence/screenshots/`
+- [x] EKS cluster and its billable resources deleted and verified (`evidence/verification/`)
+
+## Not done
+- [ ] Minikube deployment was never run (disk space); `scripts/deploy-local.sh` is untested
+- [ ] Commit and push of the final evidence/docs (owner does this)
+
+## AWS resources remaining (us-east-1)
+- ECR repository `coworking` (images 1.0.1, 1.0.2; storage costs cents per month)
+- CodeBuild project `coworking-build`, its log group, role `codebuild-coworking-build-service-role`; bills only when a push triggers a build
+- IAM role `coworking-codebuild-role` (unused leftover, free)
+- CloudShell home directory (free)
 - GitHub OAuth connection held by CodeBuild
-No EKS cluster.
-## Next commands
-`scripts/validate.sh`, then `DB_PASSWORD=... scripts/deploy-local.sh 1.0.0` once Docker is healthy.
+
+## Rebuild the cluster
+See `docs/DEPLOYMENT.md`, section "What was actually run".

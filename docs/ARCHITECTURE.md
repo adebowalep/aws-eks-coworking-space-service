@@ -1,6 +1,8 @@
 # Architecture
 
-See `diagrams/architecture.mmd` (render with `npx @mermaid-js/mermaid-cli -i diagrams/architecture.mmd -o diagrams/architecture.svg`; SVG/PNG are not committed until rendered).
+![Architecture](../diagrams/architecture.svg)
+
+Mermaid source: `diagrams/architecture.mmd`.
 
 | Component | Choice | Why |
 |---|---|---|

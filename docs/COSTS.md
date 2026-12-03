@@ -9,3 +9,6 @@
 | CloudWatch logs/Container Insights | ingestion ~$0.50/GB | <$0.50 |
 | **Total** | | **~$2-3** |
 A cluster left running for a week would cost ~$25 and exhaust the budget: delete it after collecting evidence.
+
+## Actual session (2026-12-03)
+The cluster existed for about 42 minutes (02:17-02:59 UTC). At the rates above that is roughly $0.15, plus cents for two or more CodeBuild runs; this is an estimate, not a billed figure - check the Udacity Cloud Resources tab.
